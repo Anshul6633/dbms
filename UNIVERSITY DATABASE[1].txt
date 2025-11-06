@@ -1,0 +1,116 @@
+-- 1) Create the database
+CREATE DATABASE UniversityDB;
+
+-- 2) Show all databases
+SHOW DATABASES;
+
+-- 3) Use the created database
+USE UniversityDB;
+
+-- 4) Create Department table (Unique constraint on dept_name)
+CREATE TABLE Department (dept_no INT, dept_name VARCHAR(50) UNIQUE, building_name VARCHAR(50));
+
+-- 5) Create Instructor table (NOT NULL constraint on name)
+CREATE TABLE Instructor (ins_id INT, ins_name VARCHAR(50) NOT NULL, dept_no INT, salary DECIMAL(10,2), mob_no VARCHAR(15));
+
+-- 6) Create Course table
+CREATE TABLE Course (course_id INT, title VARCHAR(50), dept_no INT, credits INT);
+
+-- 7) Create Teaches table
+CREATE TABLE Teaches (teacher_id INT, course_id INT, semester VARCHAR(10), year INT);
+
+-- 8) Show all tables in the database
+SHOW TABLES;
+
+-- 9) Add the primary key to the Department table
+ALTER TABLE Department ADD PRIMARY KEY (dept_no);
+
+-- 10) Add the foreign key in Instructor table
+ALTER TABLE Instructor ADD FOREIGN KEY (dept_no) REFERENCES Department(dept_no);
+
+-- 11) Modify the Department table by adding a column budget
+ALTER TABLE Department ADD budget DECIMAL(12,2);
+
+-- 12) Create a unique index on mobile number of Instructor table
+CREATE UNIQUE INDEX idx_mobile ON Instructor(mob_no);
+
+-- 13) Create a view of Instructor relation except the salary field
+CREATE VIEW v_instructor AS SELECT ins_id, ins_name, dept_no, mob_no FROM Instructor;
+
+-- 14) Insert record into Instructor table using newly created viewname
+INSERT INTO v_instructor (ins_id, ins_name, dept_no, mob_no) VALUES (101, 'Amit Kumar', 1, '9876543210');
+
+-- 15) Update the department number of a particular instructor using the view
+UPDATE v_instructor SET dept_no = 2 WHERE ins_id = 101;
+
+-- 16) Delete record of particular instructor from Instructor table using the view
+DELETE FROM v_instructor WHERE ins_id = 101;
+
+-- 17) Delete the last created view
+DROP VIEW v_instructor;
+
+-- 18) Remove the Budget column from Department table
+ALTER TABLE Department DROP COLUMN budget;
+
+-- 19) Increase the size of the title field of Course relation
+ALTER TABLE Course MODIFY title VARCHAR(100);
+
+-- 20) Delete the index from the Instructor table
+DROP INDEX idx_mobile ON Instructor;
+
+-- 21) Rename the Course table to another table name
+RENAME TABLE Course TO Course_Info;
+
+-- 22) Create a view showing Instructor name and title of Course they teach
+CREATE VIEW ins_course AS SELECT i.ins_name, c.title FROM Instructor i JOIN Course_Info c ON i.dept_no = c.dept_no;
+
+-- 23) Delete the primary key from the Department table
+ALTER TABLE Department DROP PRIMARY KEY;
+
+-- 24) Create a sequence (Auto Increment) on course_id starting with 51
+ALTER TABLE Course_Info MODIFY course_id INT AUTO_INCREMENT; ALTER TABLE Course_Info AUTO_INCREMENT = 51;
+
+-- 25) Truncate (delete all records) from Teaches table
+TRUNCATE TABLE Teaches;
+
+-- 26) Delete the Teaches table
+DROP TABLE Teaches;
+
+-- 27) Show all databases again
+SHOW DATABASES;
+
+-- 28) Show all tables again
+SHOW TABLES;
+
+INSERT INTO Department (dept_no, dept_name, building_name)
+VALUES
+(1, 'Computer Science', 'Block A'),
+(2, 'Mechanical', 'Block B'),
+(3, 'Electrical', 'Block C'),
+(4, 'Civil', 'Block D'),
+(5, 'Information Technology', 'Block E');
+
+INSERT INTO Instructor (ins_id, ins_name, dept_no, salary, mob_no)
+VALUES
+(101, 'Amit Kumar', 1, 65000.00, '9876543210'),
+(102, 'Priya Sharma', 2, 72000.00, '9823123456'),
+(103, 'Rohan Das', 3, 59000.00, '9810098765'),
+(104, 'Sneha Patel', 4, 75000.00, '9898012345'),
+(105, 'Manish Gupta', 5, 67000.00, '9887001234');
+
+INSERT INTO Course_Info (course_id, title, dept_no, credits)
+VALUES
+(51, 'Database Systems', 1, 4),
+(52, 'Thermodynamics', 2, 3),
+(53, 'Circuit Theory', 3, 4),
+(54, 'Structural Design', 4, 3),
+(55, 'Networking Fundamentals', 5, 4);
+
+INSERT INTO Teaches (teacher_id, course_id, semester, year)
+VALUES
+(101, 51, 'Odd', 2025),
+(102, 52, 'Even', 2025),
+(103, 53, 'Odd', 2025),
+(104, 54, 'Even', 2025),
+(105, 55, 'Odd', 2025);
+
